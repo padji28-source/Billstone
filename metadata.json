@@ -1,0 +1,6 @@
+{
+  "name": "Billstone",
+  "description": "Premium luxury watch winders, watch safes, jewelry cases, and high-end valuables storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
