@@ -133,6 +133,14 @@ export default function HomeView({
 
   const communityStories = [
     {
+      id: 'story-0',
+      title: 'Billstone Official Promotional Video',
+      duration: 'Promotional',
+      thumbnail: 'https://billstoneofficial.com/wp-content/uploads/2026/04/BillstoneSonarUkiyo-2212-1.webp',
+      videoId: 'instagram_DaMp0kOMCub',
+      by: 'Billstone Official'
+    },
+    {
       id: 'story-1',
       title: 'Manny Khoshbin\'s Enigma Watch Safes Walkthrough & Review',
       duration: '5:50',
@@ -147,14 +155,6 @@ export default function HomeView({
       thumbnail: 'https://img.youtube.com/vi/WlIxU4kSi1g/hqdefault.jpg',
       videoId: 'WlIxU4kSi1g',
       by: 'Supercar Blondie'
-    },
-    {
-      id: 'story-3',
-      title: 'Ari Lasso Menunjukkan Brankas Pribadi & Koleksi Jam',
-      duration: '8:25',
-      thumbnail: 'https://img.youtube.com/vi/vry_xqjINDA/hqdefault.jpg',
-      videoId: 'vry_xqjINDA',
-      by: 'Ari Lasso'
     }
   ];
 
@@ -261,7 +261,7 @@ export default function HomeView({
                     src={logo.url} 
                     alt={logo.alt} 
                     referrerPolicy="no-referrer"
-                    className="h-10 sm:h-14 md:h-16 lg:h-[72px] w-auto max-w-[160px] sm:max-w-[210px] md:max-w-[245px] object-contain transition-all duration-300 filter brightness-100 hover:brightness-105"
+                    className="h-16 sm:h-24 md:h-32 lg:h-[140px] w-auto max-w-[200px] sm:max-w-[280px] md:max-w-[340px] object-contain transition-all duration-300 filter brightness-100 hover:brightness-105"
                     onError={(e) => {
                       const target = e.target as HTMLImageElement;
                       target.style.display = 'none';
@@ -714,14 +714,25 @@ export default function HomeView({
 
               {/* Real YouTube Embed Player Aspect */}
               <div className="relative aspect-video w-full bg-black rounded-lg overflow-hidden shadow-inner">
-                <iframe
-                  src={`https://www.youtube.com/embed/${activeStoryVideo}?autoplay=1`}
-                  title="Billstone Ambassador Video Reviews"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  className="w-full h-full absolute inset-0"
-                />
+                {activeStoryVideo.startsWith('instagram_') ? (
+                  <iframe
+                    src={`https://www.instagram.com/p/${activeStoryVideo.replace('instagram_', '')}/embed`}
+                    title="Billstone Promotional Video"
+                    frameBorder="0"
+                    scrolling="no"
+                    allow="encrypted-media"
+                    className="w-full h-full absolute inset-0"
+                  />
+                ) : (
+                  <iframe
+                    src={`https://www.youtube.com/embed/${activeStoryVideo}?autoplay=1`}
+                    title="Billstone Ambassador Video Reviews"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="w-full h-full absolute inset-0"
+                  />
+                )}
               </div>
 
               <div className="mt-4 flex items-center justify-between text-[11px] font-mono text-zinc-500">

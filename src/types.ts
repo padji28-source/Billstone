@@ -21,7 +21,7 @@ export interface CartItem {
   quantity: number;
 }
 
-export type ViewState = 'home' | 'listing' | 'detail' | 'tpd-finder' | 'showrooms' | 'circle' | 'private-vault';
+export type ViewState = 'home' | 'listing' | 'detail' | 'tpd-finder' | 'showrooms' | 'circle' | 'private-vault' | 'compare' | 'wishlist';
 
 export interface FilterState {
   category: string;

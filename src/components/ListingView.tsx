@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { SlidersHorizontal, ArrowUpDown, Check, X, ShieldAlert, Award } from 'lucide-react';
+import { SlidersHorizontal, ArrowUpDown, Check, X, ShieldAlert, Award, Heart, ListPlus } from 'lucide-react';
 import { Product, FilterState, SortOption } from '../types';
 import { CATEGORIES } from '../data';
 
@@ -9,13 +9,23 @@ interface ListingViewProps {
   selectedCategory: string;
   onSelectCategory: (catId: string) => void;
   onSelectProduct: (productId: string) => void;
+  wishlist: string[];
+  onToggleWishlist: (productId: string) => void;
+  compareList: string[];
+  onToggleCompare: (productId: string) => void;
+  onGoToCompare: () => void;
 }
 
 export default function ListingView({
   products,
   selectedCategory,
   onSelectCategory,
-  onSelectProduct
+  onSelectProduct,
+  wishlist,
+  onToggleWishlist,
+  compareList,
+  onToggleCompare,
+  onGoToCompare
 }: ListingViewProps) {
   
   // Filtering & Sorting Panel states
@@ -364,9 +374,9 @@ export default function ListingView({
                       src={product.image}
                       alt={product.name}
                       referrerPolicy="no-referrer"
-                      className="object-contain max-h-[85%] max-w-[85%] relative z-10"
-                      whileHover={{ scale: 1.07, rotate: 1.5 }}
-                      transition={{ type: 'spring', stiffness: 200, damping: 15 }}
+                      className="object-contain max-h-[85%] max-w-[85%] relative z-10 origin-center"
+                      whileHover={{ scale: 1.25 }}
+                      transition={{ type: 'tween', duration: 0.4, ease: 'easeOut' }}
                     />
                     
                     {/* Glowing premium indicators */}
@@ -383,10 +393,36 @@ export default function ListingView({
                     <h3 className="font-serif text-sm sm:text-base font-light text-zinc-100 group-hover:text-gold-primary leading-relaxed min-h-[44px] transition-colors duration-300 line-clamp-2">
                       {product.name}
                     </h3>
-                    <div className="mt-4 pt-3 border-t border-zinc-900">
+                    <div className="mt-4 pt-3 border-t border-zinc-900 flex justify-between items-center">
                       <p className="text-gold-primary text-sm font-semibold tracking-wider font-mono">
                         - ${product.price.toLocaleString()} USD
                       </p>
+                      
+                      {/* Action buttons (Wishlist & Compare) */}
+                      <div className="flex gap-2 relative z-30" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          onClick={() => onToggleCompare(product.id)}
+                          className={`p-2 rounded-full border transition-colors ${
+                            compareList.includes(product.id)
+                              ? 'bg-gold-primary text-black border-gold-primary'
+                              : 'bg-zinc-900/80 text-zinc-400 border-zinc-800 hover:text-gold-primary hover:border-gold-primary/50'
+                          }`}
+                          aria-label="Compare Product"
+                        >
+                          <ListPlus className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          onClick={() => onToggleWishlist(product.id)}
+                          className={`p-2 rounded-full border transition-colors ${
+                            wishlist.includes(product.id)
+                              ? 'bg-red-500/10 text-red-500 border-red-500/30'
+                              : 'bg-zinc-900/80 text-zinc-400 border-zinc-800 hover:text-red-400 hover:border-red-400/50'
+                          }`}
+                          aria-label="Add to Wishlist"
+                        >
+                          <Heart className={`w-3.5 h-3.5 ${wishlist.includes(product.id) ? 'fill-current' : ''}`} />
+                        </button>
+                      </div>
                     </div>
                   </div>
 
@@ -411,6 +447,38 @@ export default function ListingView({
         )}
 
       </div>
+
+      {/* Floating Compare Bar */}
+      <AnimatePresence>
+        {compareList.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 50 }}
+            className="fixed bottom-0 inset-x-0 z-40 bg-zinc-950/95 backdrop-blur-xl border-t border-gold-primary/30 p-4 shadow-[0_-10px_40px_rgba(0,0,0,0.5)]"
+          >
+            <div className="max-w-7xl mx-auto flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <span className="font-serif text-gold-primary text-sm uppercase tracking-widest">
+                  Compare Models
+                </span>
+                <span className="text-zinc-400 text-xs font-mono">
+                  {compareList.length} of 3 selected
+                </span>
+              </div>
+              <div className="flex gap-4">
+                <button
+                  onClick={onGoToCompare}
+                  className="bg-gold-primary hover:bg-[#b5a37f] text-black font-semibold text-xs uppercase tracking-widest px-6 py-2.5 rounded transition"
+                >
+                  View Comparison
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
     </div>
   );
 }

@@ -152,7 +152,7 @@ export default function Footer({ onChangeView }: FooterProps) {
           <div className="space-y-4">
             <h4 className="text-zinc-200 text-xs font-semibold uppercase tracking-widest mb-4">Newsletter</h4>
             <p className="text-zinc-400 text-xs leading-relaxed font-normal">
-              Sign up for our exclusive circular reports to receive preview access to limited series winders and VIP showcases.
+              Subscribe to capture early access to new arrivals and exclusive luxury watch insights.
             </p>
 
             <form onSubmit={handleSubscribe} className="space-y-2">

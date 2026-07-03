@@ -2,14 +2,16 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Menu, Search, ShoppingCart, X, MapPin, ExternalLink, ChevronRight, Compass,
-  ChevronDown, Shield, Award, Gem, Briefcase, Gift, Sparkles 
+  ChevronDown, Shield, Award, Gem, Briefcase, Gift, Sparkles, Heart
 } from 'lucide-react';
 import { CATEGORIES } from '../data';
 import { ViewState } from '../types';
 
 interface HeaderProps {
   cartCount: number;
+  wishlistCount: number;
   onOpenCart: () => void;
+  onOpenWishlist: () => void;
   onSelectCategory: (catId: string) => void;
   onSelectProduct: (productId: string) => void; // For instant search suggestion
   products: any[];
@@ -35,7 +37,9 @@ const SHOWROOM_ITEMS = [
 
 export default function Header({
   cartCount,
+  wishlistCount,
   onOpenCart,
+  onOpenWishlist,
   onSelectCategory,
   onSelectProduct,
   products,
@@ -326,6 +330,20 @@ export default function Header({
               aria-label="Search Catalog"
             >
               <Search className="h-4.5 w-4.5 sm:h-5.5 sm:w-5.5" />
+            </button>
+
+            <button
+              id="wishlist-btn"
+              onClick={onOpenWishlist}
+              className="relative rounded-full p-2.5 text-zinc-400 bg-transparent hover:bg-zinc-900/30 hover:text-[#cfaf70] transition duration-300 cursor-pointer border border-transparent hover:border-zinc-800/60"
+              aria-label="Open Wishlist"
+            >
+              <Heart className="h-4.5 w-4.5 sm:h-5.5 sm:w-5.5" />
+              {wishlistCount > 0 && (
+                <span className="absolute top-1 right-1 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-gold-primary text-[9px] font-bold text-zinc-950 font-mono ring-2 ring-[#060606] shadow-[0_0_8px_rgba(207,175,112,0.5)]">
+                  {wishlistCount}
+                </span>
+              )}
             </button>
 
             <button

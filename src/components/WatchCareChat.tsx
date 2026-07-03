@@ -54,18 +54,18 @@ export default function WatchCareChat({ isOpenByDefault = false }: WatchCareChat
       return;
     }
 
-    // Simulate sending message
+    // Build WhatsApp Message
+    const phoneNumber = "628111222333";
+    const textMessage = `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage: ${formData.comment}`;
+    const url = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(textMessage)}`;
+    
     setIsSending(true);
     setTimeout(() => {
       setIsSending(false);
-      setIsSuccess(true);
+      window.open(url, '_blank', 'noopener,noreferrer');
       setFormData({ name: '', email: '', comment: '' });
-      
-      // Auto-reset success message after 5 seconds
-      setTimeout(() => {
-        setIsSuccess(false);
-      }, 5000);
-    }, 1200);
+      setIsOpen(false);
+    }, 600);
   };
 
   const handleInputChange = (field: keyof typeof formData, value: string) => {
